@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <title>Fatih Sultan Mehmet AR</title>
+
+  <script type="module"
+    src="https://cdn.jsdelivr.net/npm/@google/model-viewer/dist/model-viewer.min.js">
+  </script>
+
+  <style>
+    body {
+      margin: 0;
+      background: #ffffff;
+    }
+
+    model-viewer {
+      width: 100%;
+      height: 100vh;
+    }
+
+    /* ORTALA BUTONU (BÜYÜTÜLDÜ) */
+    .center-btn {
+      position: absolute;
+      top: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 9999;
+      padding: 16px 28px;       /* ⬅️ büyütüldü */
+      background: #1a1a1a;
+      color: white;
+      border: none;
+      border-radius: 12px;
+      font-size: 18px;          /* ⬅️ büyütüldü */
+      cursor: pointer;
+    }
+  </style>
+</head>
+
+<body>
+
+  <model-viewer
+    id="viewer"
+    src="FatihSultanMehmet.glb"
+    ar
+    ar-modes="scene-viewer quick-look"
+    ar-placement="floor"
+    ar-scale="auto"
+    camera-controls
+    auto-rotate
+    camera-orbit="0deg 75deg 3m"
+    camera-target="0m 1.2m 0m"
+    field-of-view="30deg"
+    touch-action="pan-y">
+
+    <!-- KARAKTERİ ORTALA BUTONU -->
+    <button class="center-btn">
+      🎯 Karakteri Ortala
+    </button>
+
+    <!-- AR BUTONU (BÜYÜTÜLDÜ) -->
+    <button slot="ar-button"
+      style="
+        position: absolute;
+        bottom: 28px;
+        left: 50%;
+        transform: translateX(-50%);
+        padding: 20px 32px;     /* ⬅️ büyütüldü */
+        background: black;
+        color: white;
+        border: none;
+        border-radius: 14px;
+        font-size: 20px;        /* ⬅️ büyütüldü */
+        cursor: pointer;
+      ">
+      📷 Kamerada Gör (AR)
+    </button>
+
+  </model-viewer>
+
+  <script>
+    const viewer = document.getElementById('viewer');
+    const centerBtn = document.querySelector('.center-btn');
+
+    centerBtn.addEventListener('click', () => {
+      viewer.cameraOrbit = '0deg 75deg 3m';
+      viewer.cameraTarget = '0m 1.2m 0m';
+      viewer.fieldOfView = '30deg';
+    });
+  </script>
+
+</body>
+</html>
